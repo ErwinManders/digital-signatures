@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>ECDSA and RSA digital signatures</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<h1>ECDSA and RSA digital signatures</h1>
+<p th:text="${result}"></p>
+
+<h2>Generate keys and signatures</h2>
+-------
+EC
+<form action="#" th:action="@{/geneckey}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <button type="submit">Generate EC Key</button>
+</form>
+<form action="#" th:action="@{/genecdsa}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <label>
+        <input type="text" name="message" placeholder="Message">
+    </label>
+    <button type="submit">Generate ECDSA Signature</button>
+</form>
+<form action="#" th:action="@{/verifyecdsa}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <label>
+        <input type="text" name="jws" placeholder="Signature">
+    </label>
+    <button type="submit">Verify ECDSA Signature</button>
+</form>
+-------
+RSA
+<form action="#" th:action="@{/genrsakey}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <button type="submit">Generate RSA Key</button>
+</form>
+<form action="#" th:action="@{/genrsasig}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <label>
+        <input type="text" name="message" placeholder="Message">
+    </label>
+    <button type="submit">Generate RSA Signature</button>
+</form>
+<form action="#" th:action="@{/verifyrsasig}" method="post">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <label>
+        <input type="text" name="jws" placeholder="Signature">
+    </label>
+    <button type="submit">Verify RSA Signature</button>
+</form>
+
+<h2>View Public Keys</h2>
+<form action="#" th:action="@{/publickey}" method="get">
+    <label>
+        <input type="text" name="keyId" placeholder="KeyID">
+    </label>
+    <button type="submit">View Public Key</button>
+</form>
+
+<h2>Execution Time</h2>
+<p th:text="${time}"></p>
+</body>
+</html>
